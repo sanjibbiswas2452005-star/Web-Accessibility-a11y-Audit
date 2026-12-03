@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive web accessibility audit dashboard.">
+    <title>AccessCheck - Accessibility Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header>
+        <h1>AccessCheck</h1>
+        <p>Web Accessibility Audit Dashboard</p>
+    </header>
+
+    <main id="main">
+
+        <section class="dashboard">
+
+            <h2>Accessibility Guidelines</h2>
+
+            <div class="tabs" role="tablist" aria-label="Accessibility audit categories">
+
+                <button id="tab1" class="tab active"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="panel1"
+                    tabindex="0">
+                    Screen Readers
+                </button>
+
+                <button id="tab2" class="tab"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel2"
+                    tabindex="-1">
+                    Keyboard Access
+                </button>
+
+                <button id="tab3" class="tab"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel3"
+                    tabindex="-1">
+                    Color Contrast
+                </button>
+
+                <button id="tab4" class="tab"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="panel4"
+                    tabindex="-1">
+                    Lighthouse
+                </button>
+
+            </div>
+
+            <div class="content">
+
+                <section id="panel1" role="tabpanel"
+                    aria-labelledby="tab1" tabindex="0">
+
+                    <h3>Screen Reader Accessibility</h3>
+                    <p>ARIA labels and semantic HTML help screen readers understand website elements.</p>
+
+                    <ul>
+                        <li>Use descriptive aria-label attributes.</li>
+                        <li>Use proper heading structures.</li>
+                        <li>Provide alternative text for meaningful images.</li>
+                        <li>Use semantic HTML elements.</li>
+                    </ul>
+
+                </section>
+
+                <section id="panel2" role="tabpanel"
+                    aria-labelledby="tab2" tabindex="0" hidden>
+
+                    <h3>Keyboard Navigation</h3>
+                    <p>Navigate the website without using a mouse.</p>
+
+                    <ul>
+                        <li>Tab and Shift + Tab move between controls.</li>
+                        <li>Left and Right arrows switch tabs.</li>
+                        <li>Home selects the first tab.</li>
+                        <li>End selects the last tab.</li>
+                        <li>Enter and Space activate focused buttons.</li>
+                    </ul>
+
+                </section>
+
+                <section id="panel3" role="tabpanel"
+                    aria-labelledby="tab3" tabindex="0" hidden>
+
+                    <h3>Color Contrast Checker</h3>
+                    <p>Choose foreground and background colors to calculate their actual WCAG contrast ratio.</p>
+
+                    <div class="color-controls">
+
+                        <div>
+                            <label for="foreground">Text Color</label>
+                            <input type="color" id="foreground" value="#172554"
+                                aria-label="Choose foreground text color">
+                            <input type="text" id="foregroundHex"
+                                value="#172554" maxlength="7"
+                                aria-label="Foreground HEX color">
+                        </div>
+
+                        <div>
+                            <label for="background">Background Color</label>
+                            <input type="color" id="background" value="#FFFFFF"
+                                aria-label="Choose background color">
+                            <input type="text" id="backgroundHex"
+                                value="#FFFFFF" maxlength="7"
+                                aria-label="Background HEX color">
+                        </div>
+
+                    </div>
+
+                    <div id="preview" class="preview">
+                        <h3>Sample Accessible Text</h3>
+                        <p>This text demonstrates your selected color combination.</p>
+                    </div>
+
+                    <div class="ratio-card">
+                        <span>Contrast Ratio</span>
+                        <strong id="ratio">15.91:1</strong>
+                    </div>
+
+                    <h4>WCAG Compliance</h4>
+
+                    <div class="standard">
+                        <span>AA Normal Text (4.5:1)</span>
+                        <strong id="aaNormal">PASS</strong>
+                    </div>
+
+                    <div class="standard">
+                        <span>AA Large Text (3:1)</span>
+                        <strong id="aaLarge">PASS</strong>
+                    </div>
+
+                    <div class="standard">
+                        <span>AAA Normal Text (7:1)</span>
+                        <strong id="aaaNormal">PASS</strong>
+                    </div>
+
+                    <div class="standard">
+                        <span>AAA Large Text (4.5:1)</span>
+                        <strong id="aaaLarge">PASS</strong>
+                    </div>
+
+                    <p id="colorError" role="alert"></p>
+
+                    <button id="swapBtn" type="button"
+                        aria-label="Swap foreground and background colors">
+                        Swap Colors
+                    </button>
+
+                    <button id="resetBtn" type="button">
+                        Reset Colors
+                    </button>
+
+                </section>
+
+                <section id="panel4" role="tabpanel"
+                    aria-labelledby="tab4" tabindex="0" hidden>
+
+                    <h3>Lighthouse Accessibility Audit</h3>
+
+                    <p>Use Google Chrome Lighthouse to evaluate website accessibility and identify potential issues.</p>
+
+                    <ul>
+                        <li>Check accessibility scores.</li>
+                        <li>Identify missing ARIA attributes.</li>
+                        <li>Check color contrast problems.</li>
+                        <li>Review keyboard accessibility.</li>
+                    </ul>
+
+                    <p class="instruction">
+                        Open Chrome Developer Tools → Lighthouse → Select Accessibility → Analyze page load.
+                    </p>
+
+                    <a href="https://developer.chrome.com/docs/lighthouse/overview/"
+                        target="_blank" rel="noopener noreferrer">
+                        Lighthouse Documentation
+                    </a>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AccessCheck | Web Accessibility Project | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
